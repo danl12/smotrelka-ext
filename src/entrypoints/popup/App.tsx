@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { LOGO_PATHS, LOGO_VIEW_BOX } from '@/lib/logo';
+import iconUrl from '@/assets/icon.svg';
 import { LOGIN_URL, SUBSCRIPTIONS_URL } from '@/lib/smotrelka';
 import { useConnection, useEnabled, type ConnectionStatus } from './hooks';
 
@@ -23,8 +23,8 @@ export function App() {
   return (
     <main className="popup">
       <header className="header">
-        <Logo />
-        <h1>Смотрелка в YouTube</h1>
+        <img className="logo" src={iconUrl} alt="" />
+        <h1>Подписки Смотрелки</h1>
         <Switch checked={enabled} onChange={setEnabled} label="Показывать видео в ленте YouTube" />
       </header>
 
@@ -61,16 +61,6 @@ export function App() {
 
 function openTab(url: string) {
   void browser.tabs.create({ url }).then(() => window.close());
-}
-
-function Logo() {
-  return (
-    <svg className="logo" viewBox={LOGO_VIEW_BOX} aria-hidden="true">
-      {LOGO_PATHS.map((path) => (
-        <path key={path.fill} {...path} />
-      ))}
-    </svg>
-  );
 }
 
 interface SwitchProps {

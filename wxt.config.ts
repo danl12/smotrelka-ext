@@ -7,8 +7,10 @@ export default defineConfig({
   // extension is loaded into a regular profile instead of a temporary one.
   webExt: { disabled: true },
   manifest: {
-    name: 'Смотрелка в ленте YouTube',
-    description: 'Показывает новые видео из подписок Смотрелки в ленте подписок YouTube',
+    name: 'Подписки Смотрелки для YouTube™',
+    description: 'Неофициальное расширение: новые видео из ваших подписок на Смотрелке появляются прямо в ленте подписок YouTube™.',
+    // URL.parse appeared in Chrome 126.
+    minimum_chrome_version: '126',
     permissions: ['storage'],
     host_permissions: ['https://smotrelka.su/*'],
   },
