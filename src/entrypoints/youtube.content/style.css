@@ -1,0 +1,205 @@
+/*
+ * YouTube lays the feed out as a flex row and gives the first card of each row
+ * special margins, which breaks as soon as other cards shift the columns.
+ * A dense grid keeps the same look for any number of extra cards and also fills
+ * the gaps that would appear before full-width shelves.
+ */
+#contents[data-smotrelka] {
+  display: grid !important;
+  grid-template-columns: repeat(var(--ytd-rich-grid-items-per-row, 4), minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  align-items: start;
+  align-content: start;
+}
+
+#contents[data-smotrelka] > * {
+  grid-column: 1 / -1;
+}
+
+#contents[data-smotrelka] > ytd-rich-item-renderer,
+#contents[data-smotrelka] > .smotrelka-card {
+  grid-column: auto;
+  width: auto !important;
+  margin-inline: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
+}
+
+.smotrelka-card {
+  --smotrelka-primary: var(--yt-sys-color-baseline--text-primary, var(--yt-spec-text-primary, #0f0f0f));
+  --smotrelka-secondary: var(--yt-sys-color-baseline--text-secondary, var(--yt-spec-text-secondary, #606060));
+
+  position: relative;
+  margin-bottom: var(--ytd-rich-grid-row-margin, 32px);
+  font-family: Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+
+/* Hover plate, as on native cards. */
+.smotrelka-card::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 16px;
+  background: #7600ff;
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 0.3s cubic-bezier(0.05, 0, 0, 1),
+    transform 0.3s cubic-bezier(0.05, 0, 0, 1);
+  pointer-events: none;
+}
+
+.smotrelka-card:hover::before {
+  opacity: 0.1;
+  transform: none;
+}
+
+html[dark] .smotrelka-card:hover::before {
+  opacity: 0.2;
+}
+
+.smotrelka-card a,
+.smotrelka-card a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.smotrelka-card__thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--smotrelka-thumb-radius, 12px);
+  background: rgb(128 128 128 / 0.15);
+}
+
+.smotrelka-card__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.smotrelka-card__duration {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.smotrelka-card__details {
+  display: flex;
+  padding-top: 12px;
+}
+
+.smotrelka-card__avatar {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--smotrelka-avatar-size, 36px);
+  height: var(--smotrelka-avatar-size, 36px);
+  margin-right: 8px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.smotrelka-card__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.smotrelka-card__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.smotrelka-card__heading {
+  margin: 0;
+  padding-right: 24px;
+  color: var(--smotrelka-primary);
+  font-size: var(--smotrelka-title-size, 16px);
+  font-weight: var(--smotrelka-title-weight, 500);
+  line-height: var(--smotrelka-title-line, 22px);
+}
+
+.smotrelka-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Stretches the video link over the whole card. */
+.smotrelka-card__title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.smotrelka-card__title:focus-visible {
+  outline: none;
+}
+
+.smotrelka-card__title:focus-visible::after {
+  border-radius: 12px;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.smotrelka-card__meta {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--smotrelka-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.smotrelka-card__meta > span + span::before,
+.smotrelka-card__source::before {
+  content: '•';
+  margin: 0 4px;
+}
+
+/* The verified icon already has a margin of its own. */
+.smotrelka-card__icon + .smotrelka-card__source::before {
+  margin-left: 0;
+}
+
+.smotrelka-card .smotrelka-card__channel {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.smotrelka-card .smotrelka-card__channel:hover {
+  color: var(--smotrelka-primary);
+}
+
+/* Never shrinks: a long channel name gives way instead. */
+.smotrelka-card__source {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.smotrelka-card__icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0 4px;
+}
+
+.smotrelka-card__source .smotrelka-card__icon {
+  margin-left: 0;
+}
